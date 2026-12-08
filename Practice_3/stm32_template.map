@@ -147,7 +147,7 @@ Linker script and memory map
                 0x0800fc00                        __mcu_flash_eeprom_offset = (__mcu_flash_rom_offset + __mcu_flash_rom_size)
                 0x20005000                        _estack = (__mcu_ram_offset + __mcu_ram_size)
 
-.text           0x08000000      0x5a0
+.text           0x08000000      0x638
  *(.isr_vector .isr_vector.*)
  .isr_vector    0x08000000      0x10c CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
                 0x08000000                g_pfnVectors
@@ -227,41 +227,39 @@ Linker script and memory map
  .text.SysTick_Handler
                 0x08000464       0x1c CMakeFiles/stm32_template.dir/main.c.o
                 0x08000464                SysTick_Handler
- .text.main     0x08000480      0x108 CMakeFiles/stm32_template.dir/main.c.o
+ .text.main     0x08000480      0x1a8 CMakeFiles/stm32_template.dir/main.c.o
                 0x08000480                main
  *(.glue_7t)
- .glue_7t       0x08000588        0x0 linker stubs
+ .glue_7t       0x08000628        0x0 linker stubs
  *(.glue_7)
- .glue_7        0x08000588        0x0 linker stubs
+ .glue_7        0x08000628        0x0 linker stubs
  *(.rodata .rodata* .gnu.linkonce.r.*)
  .rodata.AHBPrescTable
-                0x08000588       0x10 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
-                0x08000588                AHBPrescTable
- .rodata.half_period_ms.0
-                0x08000598        0x8 CMakeFiles/stm32_template.dir/main.c.o
+                0x08000628       0x10 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
+                0x08000628                AHBPrescTable
 
-.vfp11_veneer   0x080005a0        0x0
- .vfp11_veneer  0x080005a0        0x0 linker stubs
+.vfp11_veneer   0x08000638        0x0
+ .vfp11_veneer  0x08000638        0x0 linker stubs
 
-.v4_bx          0x080005a0        0x0
- .v4_bx         0x080005a0        0x0 linker stubs
+.v4_bx          0x08000638        0x0
+ .v4_bx         0x08000638        0x0 linker stubs
 
-.iplt           0x080005a0        0x0
- .iplt          0x080005a0        0x0 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
+.iplt           0x08000638        0x0
+ .iplt          0x08000638        0x0 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
 
-.rel.dyn        0x080005a0        0x0
- .rel.iplt      0x080005a0        0x0 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
+.rel.dyn        0x08000638        0x0
+ .rel.iplt      0x08000638        0x0 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
 
 .ARM.extab
  *(.ARM.extab* .gnu.linkonce.armextab.*)
 
 .ARM.exidx
  *(.ARM.exidx* .gnu.linkonce.armexidx.*)
-                0x080005a0                        . = ALIGN (0x4)
-                0x080005a0                        _etext = .
-                0x080005a0                        _sidata = .
+                0x08000638                        . = ALIGN (0x4)
+                0x08000638                        _etext = .
+                0x08000638                        _sidata = .
 
-.data           0x20000000        0x4 load address 0x080005a0
+.data           0x20000000        0x4 load address 0x08000638
                 0x20000000                        _sdata = .
  *(.data .data.*)
  .data.SystemCoreClock
@@ -270,10 +268,10 @@ Linker script and memory map
                 0x20000004                        . = ALIGN (0x4)
                 0x20000004                        _edata = .
 
-.igot.plt       0x20000004        0x0 load address 0x080005a4
+.igot.plt       0x20000004        0x0 load address 0x0800063c
  .igot.plt      0x20000004        0x0 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
 
-.bss            0x20000004        0x4 load address 0x080005a4
+.bss            0x20000004        0x4 load address 0x0800063c
                 0x20000004                        _sbss = .
  *(.bss .bss.*)
  .bss.milliseconds
@@ -286,7 +284,7 @@ Linker script and memory map
                 0x20000008                        . = ALIGN (0x4)
  *(.ram_storage .ram_storage.*)
 
-.co_stack       0x20000008      0x400 load address 0x080005a8
+.co_stack       0x20000008      0x400 load address 0x08000640
                 0x20000008                        . = ALIGN (0x8)
  *(.co_stack .co_stack.*)
  .co_stack      0x20000008      0x400 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
@@ -300,15 +298,15 @@ LOAD CMakeFiles/stm32_template.dir/main.c.o
 OUTPUT(build/stm32_template.elf elf32-littlearm)
 LOAD linker stubs
 
-.debug_info     0x00000000      0xcb2
+.debug_info     0x00000000      0xce1
  .debug_info    0x00000000      0x109 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
  .debug_info    0x00000109      0x462 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
- .debug_info    0x0000056b      0x747 CMakeFiles/stm32_template.dir/main.c.o
+ .debug_info    0x0000056b      0x776 CMakeFiles/stm32_template.dir/main.c.o
 
-.debug_abbrev   0x00000000      0x43e
+.debug_abbrev   0x00000000      0x43d
  .debug_abbrev  0x00000000       0xee CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
  .debug_abbrev  0x000000ee      0x181 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
- .debug_abbrev  0x0000026f      0x1cf CMakeFiles/stm32_template.dir/main.c.o
+ .debug_abbrev  0x0000026f      0x1ce CMakeFiles/stm32_template.dir/main.c.o
 
 .debug_aranges  0x00000000       0x98
  .debug_aranges
@@ -339,16 +337,16 @@ LOAD linker stubs
  .debug_macro   0x000019ba     0x7def CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
  .debug_macro   0x000097a9       0x55 CMakeFiles/stm32_template.dir/main.c.o
 
-.debug_line     0x00000000      0x5e9
+.debug_line     0x00000000      0x652
  .debug_line    0x00000000       0xb6 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
  .debug_line    0x000000b6      0x2d0 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
- .debug_line    0x00000386      0x263 CMakeFiles/stm32_template.dir/main.c.o
+ .debug_line    0x00000386      0x2cc CMakeFiles/stm32_template.dir/main.c.o
 
-.debug_str      0x00000000    0x33890
- .debug_str     0x00000000    0x33890 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
+.debug_str      0x00000000    0x338d4
+ .debug_str     0x00000000    0x338d4 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
                                0x2efd (size before relaxing)
- .debug_str     0x00033890    0x33504 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
- .debug_str     0x00033890    0x33826 CMakeFiles/stm32_template.dir/main.c.o
+ .debug_str     0x000338d4    0x33504 CMakeFiles/stm32_template.dir/stm32/system_stm32f10x.c.o
+ .debug_str     0x000338d4    0x33868 CMakeFiles/stm32_template.dir/main.c.o
 
 .comment        0x00000000       0x26
  .comment       0x00000000       0x26 CMakeFiles/stm32_template.dir/stm32/startup/startup_stm32f10x_md.c.o
