@@ -1,0 +1,6 @@
+/workspaces/stm32_pm2026/Practice_3/CMakeFiles/stm32_template.dir
+/workspaces/stm32_pm2026/Practice_3/CMakeFiles/bin.dir
+/workspaces/stm32_pm2026/Practice_3/CMakeFiles/hex.dir
+/workspaces/stm32_pm2026/Practice_3/CMakeFiles/flash.dir
+/workspaces/stm32_pm2026/Practice_3/CMakeFiles/edit_cache.dir
+/workspaces/stm32_pm2026/Practice_3/CMakeFiles/rebuild_cache.dir

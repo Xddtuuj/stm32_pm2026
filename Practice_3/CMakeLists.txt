@@ -66,7 +66,7 @@ add_custom_command(OUTPUT ${BIN_TARGET}
                     COMMAND ${OBJCOPY} -O binary ${ELF_TARGET} ${BIN_TARGET}
                     DEPENDS ${ELF_TARGET} ${PROJECT_NAME})
 
-add_custom_target(bin DEPENDS ${BIN_TARGET})
+add_custom_target(bin ALL DEPENDS ${BIN_TARGET})
 
 add_custom_command(OUTPUT ${HEX_TARGET}
                     COMMAND ${OBJCOPY} -O ihex ${ELF_TARGET} ${HEX_TARGET}

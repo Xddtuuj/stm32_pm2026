@@ -1,0 +1,7 @@
+# Hashes of file build rules.
+5483f2e46f559fc3bc353b95d58a5e5a CMakeFiles/bin
+5483f2e46f559fc3bc353b95d58a5e5a CMakeFiles/flash
+5483f2e46f559fc3bc353b95d58a5e5a CMakeFiles/hex
+522a28a765dc8faa02f20f33fc2504db build/stm32_template.bin
+bda10c1f1af1ea764c5a9fa84f7153d4 build/stm32_template.hex
+aa59ad068a92445ba51a9214ab795f0d flash_target
