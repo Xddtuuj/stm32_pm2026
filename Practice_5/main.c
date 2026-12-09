@@ -15,7 +15,7 @@ void sys_delay(uint32_t ticks) {
     for (volatile uint32_t i = 0; i < ticks; i++);
 }
 
-// Шрифт для цифр 0-9 (каждая цифра 5 байт)
+// Шрифт для цифр 0-9
 const uint8_t font_digits[10][5] = {
     {0x3E, 0x51, 0x49, 0x45, 0x3E}, // 0
     {0x00, 0x42, 0x7F, 0x40, 0x00}, // 1
@@ -29,7 +29,7 @@ const uint8_t font_digits[10][5] = {
     {0x06, 0x49, 0x49, 0x29, 0x1E}  // 9
 };
 
-// --- Инициализация SPI и дисплея ---
+//Инициализация SPI и дисплея
 void SPI1_Init(void) {
     RCC->APB2ENR |= RCC_APB2ENR_IOPAEN | RCC_APB2ENR_AFIOEN | RCC_APB2ENR_SPI1EN;
     GPIOA->CRL &= ~(0xF0FF0FF0U);
@@ -72,7 +72,7 @@ void oled_setup(void) {
     
     oled_send_cmd(0xAE); // Выкл дисплей
     
-    // НАСТРОЙКА ОРИЕНТАЦИИ (если перевернуто - поменяйте 0xA1 на 0xA0, а 0xC8 на 0xC0)
+    // НАСТРОЙКА ОРИЕНТАЦИИ
     oled_send_cmd(0xA1); // Segment Remap
     oled_send_cmd(0xC8); // COM Output Scan Direction
     
@@ -85,7 +85,7 @@ void oled_setup(void) {
     oled_send_cmd(0xAF); // Вкл дисплей
 }
 
-// Очистка всего экрана (заливка нулями)
+// Очистка всего экрана
 void clear_screen(void) {
     oled_send_cmd(0x21); oled_send_cmd(0); oled_send_cmd(127);
     oled_send_cmd(0x22); oled_send_cmd(0); oled_send_cmd(7);
@@ -94,26 +94,24 @@ void clear_screen(void) {
     }
 }
 
-// Огромная цифра по центру (масштаб 8x8 на каждый пиксель шрифта)
+// Большая цифра по центру (масштаб 8x8)
 void draw_big_digit(uint8_t num) {
-    int start_col = 44; // (128 - 40) / 2 = 44 (центрируем)
+    int start_col = 44; 
     
     for (int i = 0; i < 5; i++) {
         uint8_t font_byte = font_digits[num][i];
         
         for (int page = 0; page < 8; page++) {
-            oled_send_cmd(0xB0 + page); // Выбираем страницу
-            uint8_t col = start_col + i * 8; // Колонка с учетом масштаба 8
+            oled_send_cmd(0xB0 + page); 
+            uint8_t col = start_col + i * 8; 
             oled_send_cmd(0x00 | (col & 0x0F));
             oled_send_cmd(0x10 | (col >> 4));
             
             uint8_t data = 0;
-            // Берем биты 0-6. Если бит равен 1, закрашиваем весь блок (0xFF)
             if (page < 7 && ((font_byte >> page) & 1)) {
                 data = 0xFF;
             }
             
-            // Отправляем 8 одинаковых байт, чтобы сделать пиксель шириной 8
             for (int x = 0; x < 8; x++) {
                 oled_send_data(data);
             }
@@ -121,12 +119,12 @@ void draw_big_digit(uint8_t num) {
     }
 }
 
-// --- Настройка таймера TIM2 на 1 секунду ---
+//Настройка таймера TIM2 на 1 секунду
 void TIM2_Init(void) {
-    // Обязательно обновляем системную частоту (72 МГц)!
+    // Обновляем системную частоту (72 МГц)
     SystemCoreClockUpdate(); 
     
-    RCC->APB1ENR |= RCC_APB1ENR_TIM2EN; // Тактирование TIM2 (APB1)
+    RCC->APB1ENR |= RCC_APB1ENR_TIM2EN; // Такт TIM2 (APB1)
     
     // 72 000 000 Гц / (7199+1) / (9999+1) = 1 Гц (1 раз в секунду)
     TIM2->PSC = 7199; 
