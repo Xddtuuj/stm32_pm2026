@@ -1,0 +1,16 @@
+build/
+CMakeFiles/
+
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+*.map
+
+.vscode/
